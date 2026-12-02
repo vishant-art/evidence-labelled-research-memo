@@ -21,6 +21,7 @@ LINK = re.compile(r"https?://|\]\(|doi\s?10\.", re.I)
 ESTIMATE_WORDS = re.compile(r"\b(?:estimate[ds]?|expect(?:ed)?|projected|forecast|we will reach|should reach|likely to (?:reach|get|be))\b", re.I)
 RANGE = re.compile(r"\d[\d.,]*\s?%?\s?(?:-|–|to)\s?\d")
 CONFIDENCE = re.compile(r"\b(?:low|medium|moderate|high)\s+confidence\b|\bconfidence:\s*(?:low|medium|moderate|high)\b", re.I)
+DATE = re.compile(r"\b(?:19|20)\d\d-\d\d(?:-\d\d)?\b")
 VAGUE = re.compile(r"\b(?:studies|research|experts|data)\s+(?:show|shows|say|says|suggest|suggests|agree|prove|proves)\b", re.I)
 
 
@@ -60,7 +61,7 @@ def main():
                 and not label_rx.search(s) and not LINK.search(s) and not CONFIDENCE.search(s)):
             flags.append((n, "UNLABELLED", "Add a label (" + "/".join(labels) + ") or a source link.", s))
         if ESTIMATE_WORDS.search(s) and NUM.search(s):
-            if not RANGE.search(s):
+            if not RANGE.search(DATE.sub(" ", s)):
                 flags.append((n, "ESTIMATE", "Give the estimate as a range.", s))
             if not CONFIDENCE.search(s):
                 flags.append((n, "ESTIMATE", "Add a confidence label (low/medium/high) and the method.", s))

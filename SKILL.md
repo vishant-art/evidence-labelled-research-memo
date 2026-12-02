@@ -13,7 +13,7 @@ A memo format for research that feeds a decision. The reader can see, line by li
 - When an AI agent or a junior researcher gathers evidence for someone else to act on.
 - When the topic is full of blog claims that cite each other (growth benchmarks, conversion rates, "studies show").
 
-Pair it with a research tool or skill for the gathering (web search, a deep-research skill, a second model to check findings). This skill is about how the result is written and checked. For buyer quotes, use the `buyer-voice-mining` skill and cite its counts here.
+Pair it with a research tool or skill for the gathering (web search, a deep-research skill, a second model to check findings). This skill is about how the result is written and checked. For buyer quotes, use the [`buyer-voice-mining`](https://github.com/vishant-art/buyer-voice-mining) skill and cite its counts here.
 
 ## Inputs you need
 
@@ -114,7 +114,7 @@ Why: research that lives only in a chat thread is lost at the next session, and 
 
 ## Worked example
 
-See `examples/sample_memo.md`. In short:
+See `examples/sample_memo.md`. The app and its numbers are made up, the benchmark report is a placeholder, and the studies are shown for format only; re-check any source before you quote it. In short:
 
 - Question: will a 30-day trial convert better than 7 days?
 - Evidence: a pre-filled loyalty card lifted completion from 19% to 34% (Nunes and Drèze, 2006, Verified); a 2026 conversion report puts good no-card trial conversion at 4-6% (Verified); a field experiment found trial length mattered less than the renewal default (Verified from a summary); a "10-40% lift" for reverse trials has no primary source (Secondary).
